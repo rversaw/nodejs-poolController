@@ -1362,7 +1362,7 @@ export class Circuit extends EqItem implements ICircuit {
     // Learned from OCP Action 184 broadcasts.
     public get targetId(): number { return this.data.targetId; }
     public set targetId(val: number) { this.setDataVal('targetId', val); }
-    public get hasHeatSource() { return typeof sys.board.valueMaps.circuitFunctions.get(this.type || 0).hasHeatSource !== 'undefined' ? sys.board.valueMaps.circuitFunctions.get(this.type || 0).hasHeatSource : false };
+    public get hasHeatSource() { let cf = sys.board.valueMaps.circuitFunctions.get(this.type || 0); return cf ? (typeof cf.hasHeatSource !== 'undefined' ? cf.hasHeatSource : false) : false; };
     public getLightThemes() {
         // Lets do this universally driven by the metadata.
         let cf = sys.board.valueMaps.circuitFunctions.transform(this.type);
